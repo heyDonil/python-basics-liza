@@ -14,12 +14,12 @@
 
 def rectangle_area(width, height):
     """Верни площадь прямоугольника со сторонами width и height."""
-    raise NotImplementedError
+    return width * height
 
 
 def celsius_to_fahrenheit(celsius):
     """Переведи температуру из Цельсия в Фаренгейты по формуле F = C * 9/5 + 32."""
-    raise NotImplementedError
+    return celsius * 9 / 5 + 32
 
 
 def apply_discount(price, percent):
@@ -27,7 +27,9 @@ def apply_discount(price, percent):
 
     Например: apply_discount(1000, 15) -> 850.0
     """
-    raise NotImplementedError
+    discounted_price = price * (1 - percent / 100)
+
+    return round(discounted_price, 2)
 
 
 def split_minutes(total_seconds):
@@ -36,9 +38,13 @@ def split_minutes(total_seconds):
     Верни кортеж (минуты, секунды). Используй // и %.
     Например: split_minutes(125) -> (2, 5)
     """
-    raise NotImplementedError
+    minutes = total_seconds // 60
+    seconds = total_seconds % 60
+    return (minutes, seconds)
 
 
 def average_of_three(a, b, c):
     """Верни среднее арифметическое трёх чисел, округлённое до 1 знака."""
-    raise NotImplementedError
+
+    average = (a + b + c) / 3
+    return round(average, 1)
