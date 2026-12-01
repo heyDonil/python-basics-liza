@@ -16,32 +16,31 @@
 
 def is_even(number):
     """Верни True, если число чётное."""
-    raise NotImplementedError
+    return number % 2 == 0
 
 
 def is_adult(age):
     """Верни True, если age — 18 или больше."""
-    raise NotImplementedError
+    return age >= 18
 
 
 def is_valid_login(login):
     """Верни True, если длина логина от 3 до 20 символов включительно."""
-    raise NotImplementedError
+    return 3 <= len(login) <= 20
 
 
 def is_in_range(value, low, high):
     """Верни True, если value лежит в диапазоне [low, high] включительно."""
-    raise NotImplementedError
+    return low <= value <= high
 
 
 def can_book(is_authorized, has_free_rooms, is_blocked):
     """Бронировать можно: пользователь авторизован, есть свободные номера
     и пользователь НЕ заблокирован. Верни True, если бронировать можно."""
-    raise NotImplementedError
-
+    return is_authorized and has_free_rooms and not is_blocked
 
 def needs_warning(rating, reviews_count):
     """Показываем предупреждение, если рейтинг ниже 3 ИЛИ отзывов меньше 5.
 
     Верни True, если предупреждение нужно показать."""
-    raise NotImplementedError
+    return rating < 3 or reviews_count < 5
