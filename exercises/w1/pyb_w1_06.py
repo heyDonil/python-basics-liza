@@ -18,7 +18,7 @@ def greeting(name):
 
     Например: greeting("Анна") -> "Привет, Анна!"
     """
-    raise NotImplementedError
+    return f'Привет, {name}!'
 
 
 def price_tag(title, price):
@@ -26,12 +26,13 @@ def price_tag(title, price):
 
     Например: price_tag("Стандарт", 2500) -> "Стандарт — 2500.00 руб."
     """
-    raise NotImplementedError
+    return f"{title} — {price:.2f} руб."
 
 
 def split_full_name(full_name):
     """Разбери строку "Фамилия Имя" и верни кортеж (фамилия, имя)."""
-    raise NotImplementedError
+    surname, name = full_name.split()
+    return (surname, name)
 
 
 def join_tags(tags):
@@ -39,7 +40,7 @@ def join_tags(tags):
 
     Например: join_tags(["wifi", "parking"]) -> "wifi, parking"
     """
-    raise NotImplementedError
+    return  ', '.join(tags)
 
 
 def email_domain(email):
@@ -47,7 +48,7 @@ def email_domain(email):
 
     Например: email_domain("guest@example.com") -> "example.com"
     """
-    raise NotImplementedError
+    return email.split('@')[1]
 
 
 def booking_summary(city, nights, total):
@@ -55,4 +56,4 @@ def booking_summary(city, nights, total):
 
     Например: booking_summary("Казань", 3, 7500) -> "Казань: 3 ноч., итого 7500 руб."
     """
-    raise NotImplementedError
+    return f'{city}: {nights} ноч., итого {total} руб.'
