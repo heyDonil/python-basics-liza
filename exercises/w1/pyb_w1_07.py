@@ -17,17 +17,17 @@
 
 def items_count(items):
     """Верни количество элементов в списке."""
-    raise NotImplementedError
+    return len(items)
 
 
 def contains(items, value):
     """Верни True, если value есть в списке. Используй оператор in."""
-    raise NotImplementedError
+    return value in items
 
 
 def index_of(items, value):
     """Верни индекс первого вхождения value в список."""
-    raise NotImplementedError
+    return items.index(value)
 
 
 def with_item(items, value):
@@ -35,7 +35,7 @@ def with_item(items, value):
 
     Исходный список меняться не должен.
     """
-    raise NotImplementedError
+    return items + [value]
 
 
 def without_first(items, value):
@@ -43,9 +43,11 @@ def without_first(items, value):
 
     Подсказка: сделай копию (items.copy() или list(items)) и используй remove.
     """
-    raise NotImplementedError
+    new_items = items.copy()
+    new_items.remove(value)
+    return new_items
 
 
 def merged(first, second):
     """Верни новый список — элементы first, затем элементы second."""
-    raise NotImplementedError
+    return first + second
