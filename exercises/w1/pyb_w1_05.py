@@ -21,22 +21,22 @@ def clean_username(raw):
 
     Например: clean_username("  Ivan_Petrov ") -> "ivan_petrov"
     """
-    raise NotImplementedError
+    return raw.strip().lower()
 
 
 def shout(text):
     """Верни строку в верхнем регистре."""
-    raise NotImplementedError
+    return text.upper()
 
 
 def is_secure_url(url):
     """Верни True, если адрес начинается с "https://"."""
-    raise NotImplementedError
+    return url.startswith('https://')
 
 
 def is_image_file(filename):
     """Верни True, если имя файла заканчивается на ".png" или ".jpg"."""
-    raise NotImplementedError
+    return filename.endswith('.png') or filename.endswith('.jpg')
 
 
 def censor_word(text, word):
@@ -44,12 +44,12 @@ def censor_word(text, word):
 
     Например: censor_word("это плохой отель", "плохой") -> "это ****** отель"
     """
-    raise NotImplementedError
+    return text.replace(word, '*' * len(word))
 
 
 def count_char(text, char):
     """Посчитай, сколько раз символ char встречается в строке. Используй метод count."""
-    raise NotImplementedError
+    return text.count(char)
 
 
 def pretty_city(city):
@@ -57,4 +57,4 @@ def pretty_city(city):
 
     Например: pretty_city("нижний новгород") -> "Нижний Новгород"
     """
-    raise NotImplementedError
+    return city.title()
