@@ -16,22 +16,22 @@
 
 def first_five(items):
     """Верни первые пять элементов списка."""
-    raise NotImplementedError
+    return items[:5]
 
 
 def every_second(items):
     """Верни каждый второй элемент, начиная с первого (индексы 0, 2, 4...)."""
-    raise NotImplementedError
+    return items[::2]
 
 
 def reversed_copy(items):
     """Верни новый список с элементами в обратном порядке."""
-    raise NotImplementedError
+    return items[::-1]
 
 
 def sorted_ascending(prices):
     """Верни новый список цен по возрастанию. Исходный не меняй."""
-    raise NotImplementedError
+    return sorted(prices)
 
 
 def top_three(ratings):
@@ -39,9 +39,9 @@ def top_three(ratings):
 
     Например: top_three([4, 9, 7, 5]) -> [9, 7, 5]
     """
-    raise NotImplementedError
+    return sorted(ratings, reverse=True)[:3]
 
 
 def cheapest_and_priciest(prices):
     """Верни кортеж (минимальная цена, максимальная цена)."""
-    raise NotImplementedError
+    return min(prices), max(prices)
