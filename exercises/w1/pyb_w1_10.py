@@ -20,17 +20,17 @@ def get_price(catalog, item):
 
     Если товара нет — верни 0. Используй метод get.
     """
-    raise NotImplementedError
+    return catalog.get(item, 0)
 
 
 def has_room_type(prices, room_type):
     """Верни True, если в словаре цен есть ключ room_type."""
-    raise NotImplementedError
+    return room_type in prices
 
 
 def items_count(data):
     """Верни количество пар ключ-значение в словаре."""
-    raise NotImplementedError
+    return len(data)
 
 
 def with_item(catalog, item, price):
@@ -38,7 +38,9 @@ def with_item(catalog, item, price):
 
     Исходный словарь меняться не должен.
     """
-    raise NotImplementedError
+    new_catalog = catalog.copy()
+    new_catalog[item] = price
+    return new_catalog
 
 
 def without_item(catalog, item):
@@ -46,9 +48,11 @@ def without_item(catalog, item):
 
     Подсказка: сделай копию и используй pop с значением по умолчанию.
     """
-    raise NotImplementedError
+    new = catalog.copy()
+    new.pop(item, None)
+    return new
 
 
 def rating_or_unrated(ratings, hotel):
     """Верни рейтинг отеля из словаря ratings, а если его нет — строку "нет оценок"."""
-    raise NotImplementedError
+    return ratings.get(hotel, "нет оценок")
