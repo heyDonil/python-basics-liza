@@ -15,7 +15,7 @@
 
 def make_point(x, y):
     """Верни кортеж из двух координат (x, y)."""
-    raise NotImplementedError
+    return x, y
 
 
 def swap(pair):
@@ -23,24 +23,26 @@ def swap(pair):
 
     Используй распаковку: a, b = pair.
     """
-    raise NotImplementedError
+    a, b = pair
+    return b, a
 
 
 def point_x(point):
     """Верни первую координату точки (кортежа)."""
-    raise NotImplementedError
+    return point[0]
+
 
 
 def count_value(values, target):
     """Посчитай, сколько раз target встречается в кортеже. Используй метод count."""
-    raise NotImplementedError
+    return values.count(target)
 
 
 def tuple_to_list(values):
     """Преобразуй кортеж в список."""
-    raise NotImplementedError
+    return list(values)
 
 
 def first_and_last(values):
     """Верни кортеж из первого и последнего элементов переданного кортежа."""
-    raise NotImplementedError
+    return values[0], values[-1]
