@@ -17,7 +17,7 @@ def div_and_mod(a, b):
 
     Подсказка: есть встроенная функция divmod.
     """
-    raise NotImplementedError
+    return divmod(a, b)
 
 
 def parse_date(date_str):
@@ -25,7 +25,7 @@ def parse_date(date_str):
 
     Например: parse_date("2026-06-03") -> (2026, 6, 3)
     """
-    raise NotImplementedError
+    return tuple(map(int, date_str.split('-')))
 
 
 def midpoint(point_a, point_b):
@@ -33,12 +33,14 @@ def midpoint(point_a, point_b):
 
     Например: midpoint((0, 0), (4, 2)) -> (2.0, 1.0)
     """
-    raise NotImplementedError
+    x = (point_a[0] + point_b[0]) / 2
+    y = (point_a[1] + point_b[1]) / 2
+    return x, y
 
 
 def min_and_max(numbers):
     """Верни кортеж (минимум, максимум) из списка чисел."""
-    raise NotImplementedError
+    return min(numbers), max(numbers)
 
 
 def stats(prices):
@@ -46,4 +48,4 @@ def stats(prices):
 
     Среднее округли до 2 знаков.
     """
-    raise NotImplementedError
+    return min(prices), max(prices), round(sum(prices) / len(prices), 2)
