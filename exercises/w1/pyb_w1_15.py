@@ -18,29 +18,29 @@
 
 def unique_sorted(items):
     """Верни отсортированный список уникальных значений из списка items."""
-    raise NotImplementedError
+    return sorted(set(items))
 
 
 def common(first, second):
     """Верни отсортированный список элементов, которые есть в ОБОИХ списках."""
-    raise NotImplementedError
+    return sorted(set(first) & set(second))
 
 
 def all_unique_values(first, second):
     """Верни отсортированный список всех уникальных значений из двух списков."""
-    raise NotImplementedError
+    return sorted(set(first) | set(second))
 
 
 def only_in_first(first, second):
     """Верни отсортированный список элементов, которые есть в first, но нет в second."""
-    raise NotImplementedError
+    return sorted(set(first) - set(second))
 
 
 def is_subset(small, big):
     """Верни True, если все элементы списка small есть в списке big."""
-    raise NotImplementedError
+    return set(small) <= set(big)
 
 
 def unique_count(items):
     """Верни количество уникальных значений в списке."""
-    raise NotImplementedError
+    return len(set(items))
