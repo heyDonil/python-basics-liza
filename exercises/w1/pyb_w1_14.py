@@ -10,6 +10,7 @@
 
 Проверка: pytest tests/w1/test_pyb_w1_14.py
 """
+from shlex import split
 
 
 def div_and_mod(a, b):
@@ -26,22 +27,18 @@ def parse_date(date_str):
     Например: parse_date("2026-06-03") -> (2026, 6, 3)
     """
     return tuple(map(int, date_str.split('-')))
-
-
 def midpoint(point_a, point_b):
     """Верни середину отрезка между двумя точками-кортежами (x, y).
 
     Например: midpoint((0, 0), (4, 2)) -> (2.0, 1.0)
     """
-    x = (point_a[0] + point_b[0]) / 2
-    y = (point_a[1] + point_b[1]) / 2
-    return x, y
-
+    x1, y1 = point_a
+    x2, y2 = point_b
+    return ((x1 + x2) / 2, (y1 + y2) / 2)
 
 def min_and_max(numbers):
     """Верни кортеж (минимум, максимум) из списка чисел."""
     return min(numbers), max(numbers)
-
 
 def stats(prices):
     """Верни сводку по списку цен — кортеж (минимум, максимум, среднее).
