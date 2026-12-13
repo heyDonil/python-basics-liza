@@ -18,7 +18,7 @@ def str_to_int(text):
 
     Например: str_to_int("42") -> 42
     """
-    raise NotImplementedError
+    return int(text)
 
 
 def str_to_float(text):
@@ -26,12 +26,12 @@ def str_to_float(text):
 
     Например: str_to_float("199.99") -> 199.99
     """
-    raise NotImplementedError
+    return float(text)
 
 
 def number_to_str(number):
     """Преобразуй число в строку."""
-    raise NotImplementedError
+    return str(number)
 
 
 def truncate(value):
@@ -39,7 +39,7 @@ def truncate(value):
 
     Например: truncate(3.99) -> 3
     """
-    raise NotImplementedError
+    return int(value)
 
 
 def is_truthy(value):
@@ -47,7 +47,7 @@ def is_truthy(value):
 
     Помни: 0, "", [], {}, None — «ложные», остальное — «истинное».
     """
-    raise NotImplementedError
+    return bool(value)
 
 
 def digits_to_number(digits):
@@ -55,4 +55,4 @@ def digits_to_number(digits):
 
     Например: digits_to_number(["1", "0", "5"]) -> 105
     """
-    raise NotImplementedError
+    return int(''.join(digits))
