@@ -41,4 +41,3 @@ def contains_forbidden(words, forbidden):
     Подсказка: пересечение множеств + проверка на непустоту.
     """
     return bool(set(words) & set(forbidden))
-
