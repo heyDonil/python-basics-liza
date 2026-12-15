@@ -17,7 +17,9 @@ def abs_value(number):
 
     Встроенную функцию abs использовать нельзя — напиши через if.
     """
-    raise NotImplementedError
+    if number < 0:
+        return -number
+    return number
 
 
 def bigger(a, b):
@@ -25,19 +27,29 @@ def bigger(a, b):
 
     Встроенную функцию max использовать нельзя.
     """
-    raise NotImplementedError
+    return a if a > b else b
 
 
 def ticket_price(age):
     """Билет в музей: до 18 лет (не включая) — 0 рублей, остальным — 500."""
-    raise NotImplementedError
+    if age < 18:
+        return 0
+    else:
+        return 500
 
 
 def delivery_cost(order_total):
     """Доставка бесплатна при заказе от 3000 рублей, иначе стоит 299."""
-    raise NotImplementedError
+    if order_total >= 3000:
+        return 0
+    else:
+        return  299
+
 
 
 def parity_word(number):
     """Верни строку "чётное" или "нечётное" в зависимости от числа."""
-    raise NotImplementedError
+    if number % 2 == 0:
+        return "чётное"
+    else:
+        return "нечётное"
