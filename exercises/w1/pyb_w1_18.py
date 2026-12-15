@@ -20,15 +20,24 @@ def parse_age(text):
     верни возраст числом int, иначе верни None.
     Например: parse_age(" 25 ") -> 25, parse_age("25 лет") -> None
     """
-    raise NotImplementedError
-
+    striped = text.strip()
+    if striped.isdigit():
+        return int(striped)
+    else:
+        return None
 
 def parse_yes_no(answer):
     """Разбери ответ пользователя: "да" -> True, "нет" -> False, иначе None.
 
     Регистр и пробелы по краям не должны влиять: " ДА " -> True.
     """
-    raise NotImplementedError
+    answer_formatted = answer.strip().lower()
+    if answer_formatted == 'да':
+        return True
+    elif answer_formatted == 'нет':
+            return False
+    else:
+        return None
 
 
 def is_valid_price(text):
@@ -38,7 +47,10 @@ def is_valid_price(text):
     Подсказка: убери одну точку через replace(".", "", 1) и проверь isdigit.
     Пустая строка и "1.2.3" — некорректны.
     """
-    raise NotImplementedError
+    if text.replace(".", "", 1).isdigit():
+        return True
+    else:
+        return False
 
 
 def percent_to_fraction(text):
@@ -46,7 +58,9 @@ def percent_to_fraction(text):
 
     Например: percent_to_fraction("100%") -> 1.0
     """
-    raise NotImplementedError
+    text_strip = text.rstrip("%")
+    new_text = float(text_strip) / 100
+    return new_text
 
 
 def clean_int(text):
@@ -54,4 +68,5 @@ def clean_int(text):
 
     Например: clean_int("  42  ") -> 42
     """
-    raise NotImplementedError
+    clean = text.strip()
+    return int(clean)
