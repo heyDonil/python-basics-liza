@@ -18,30 +18,24 @@ def first_char(text):
     """Верни первый символ строки."""
     return text[0]
 
-
 def last_char(text):
     """Верни последний символ строки. Используй отрицательный индекс."""
     return text[-1]
-
 
 def first_three(text):
     """Верни первые три символа строки."""
     return text[:3]
 
-
 def drop_first_and_last(text):
     """Верни строку без первого и последнего символа."""
-    return text[1:-1]
-
+    return text[0:-1]
 
 def reverse_text(text):
     """Верни строку задом наперёд. Используй срез с шагом."""
-    return  text[::-1]
-
+    return text[::-1]
 
 def middle_char(text):
     """Верни средний символ строки нечётной длины.
 
     Например: middle_char("отель") -> "е"
     """
-    return text[len(text) // 2]

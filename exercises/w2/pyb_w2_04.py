@@ -16,12 +16,19 @@
 
 def total(numbers):
     """Верни сумму чисел списка. Без встроенной sum — циклом."""
-    raise NotImplementedError
+    sum = 0
+    for number in numbers:
+        sum += number
+    return sum
 
 
 def count_positive(numbers):
     """Посчитай, сколько в списке положительных чисел (> 0)."""
-    raise NotImplementedError
+    positive_numbers = 0
+    for number in numbers:
+        if number > 0:
+            positive_numbers += 1
+    return positive_numbers
 
 
 def smallest(numbers):
@@ -29,7 +36,11 @@ def smallest(numbers):
 
     Подсказка: начни с первого элемента как кандидата.
     """
-    raise NotImplementedError
+    min_number = numbers[0]
+    for number in numbers[1:]:
+        if number < min_number:
+            min_number = number
+    return  min_number
 
 
 def total_string_length(words):
@@ -37,9 +48,16 @@ def total_string_length(words):
 
     Например: total_string_length(["спа", "wifi"]) -> 7
     """
-    raise NotImplementedError
+    sum_strings = 0
+    for string in words:
+        sum_strings += len(string)
+    return sum_strings
 
 
 def count_matching(items, target):
     """Посчитай, сколько раз target встречается в списке. Без метода count — циклом."""
-    raise NotImplementedError
+    count = 0
+    for item in items:
+        if item == target:
+            count += 1
+    return count
