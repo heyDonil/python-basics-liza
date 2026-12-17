@@ -18,12 +18,18 @@ def numbers_up_to(n):
 
     Например: numbers_up_to(4) -> [1, 2, 3, 4]
     """
-    raise NotImplementedError
+    result = []
+    for i in range(1, n+1):
+        result.append(i)
+    return result
 
 
 def sum_up_to(n):
     """Верни сумму чисел от 1 до n включительно. Используй range и цикл."""
-    raise NotImplementedError
+    sum = 0
+    for i in range(1, n+1):
+        sum += i
+    return sum
 
 
 def even_numbers(a, b):
@@ -31,7 +37,11 @@ def even_numbers(a, b):
 
     Например: even_numbers(3, 9) -> [4, 6, 8]
     """
-    raise NotImplementedError
+    even = []
+    for i in range(a, b+1):
+        if i % 2 == 0:
+            even.append(i)
+    return even
 
 
 def countdown(n):
@@ -39,7 +49,10 @@ def countdown(n):
 
     Например: countdown(3) -> [3, 2, 1]. Используй range с отрицательным шагом.
     """
-    raise NotImplementedError
+    list_count = []
+    for i in range(n, 0, -1):
+        list_count.append(i)
+    return list_count
 
 
 def multiplication_column(n):
@@ -48,4 +61,9 @@ def multiplication_column(n):
     Например: multiplication_column(3) ->
     ["3 x 1 = 3", "3 x 2 = 6", "3 x 3 = 9", "3 x 4 = 12", "3 x 5 = 15"]
     """
-    raise NotImplementedError
+    column = []
+    for i in range(1,6):
+        line = f"{n} x {i} = {n * i}"
+        column.append(line)
+    return column
+
