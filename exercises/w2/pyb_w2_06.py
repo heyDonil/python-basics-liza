@@ -10,6 +10,7 @@
 
 Проверка: pytest tests/w2/test_pyb_w2_06.py
 """
+from selectors import SelectSelector
 
 VOWELS = "аеёиоуыэюяaeiouy"
 
@@ -19,7 +20,11 @@ def count_vowels(text):
 
     Множество гласных уже задано в константе VOWELS.
     """
-    raise NotImplementedError
+    count = 0
+    for char in text.lower():
+        if char in VOWELS:
+            count += 1
+    return count
 
 
 def only_digits(text):
@@ -27,7 +32,12 @@ def only_digits(text):
 
     Например: only_digits("заказ №42-7") -> "427"
     """
-    raise NotImplementedError
+    result = ""
+    for char in text:
+        if char.isdigit():
+            result += char
+    return result
+
 
 
 def hide_email_name(email):
@@ -35,12 +45,22 @@ def hide_email_name(email):
 
     Например: hide_email_name("guest@mail.ru") -> "*****@mail.ru"
     """
-    raise NotImplementedError
+    result = ""
+    for char in email:
+        if char == "@":
+            break
+        result += "*"
+    return result + email[len(result):]
+
 
 
 def first_digit(text):
     """Верни первую цифру в строке (как строку). Если цифр нет — верни None."""
-    raise NotImplementedError
+    for char in text:
+        if char.isdigit():
+            return char
+    else:
+        return None
 
 
 def is_palindrome(text):
@@ -48,4 +68,5 @@ def is_palindrome(text):
 
     Регистр не учитывается: "Шалаш" — палиндром.
     """
-    raise NotImplementedError
+    cleaned = text.lower()
+    return cleaned == cleaned[::-1]
