@@ -11,6 +11,7 @@ while крутится, пока условие истинно. Следи, чт
 
 Проверка: pytest tests/w2/test_pyb_w2_07.py
 """
+from unittest import result
 
 
 def digits_count(number):
@@ -19,7 +20,12 @@ def digits_count(number):
     Строкой пользоваться нельзя — дели на 10 в цикле while.
     Например: digits_count(4207) -> 4
     """
-    raise NotImplementedError
+    count = 0
+    while number > 0:
+        number //= 10
+        count += 1
+    return count
+
 
 
 def halvings_to_one(number):
@@ -27,7 +33,11 @@ def halvings_to_one(number):
 
     Например: halvings_to_one(8) -> 3 (8 -> 4 -> 2 -> 1)
     """
-    raise NotImplementedError
+    result = 0
+    while number > 1:
+        number //= 2
+        result += 1
+    return result
 
 
 def grow_to_target(start, percent, target):
@@ -36,7 +46,11 @@ def grow_to_target(start, percent, target):
 
     Например: grow_to_target(1000, 100, 4000) -> 2
     """
-    raise NotImplementedError
+    years = 0
+    while start < target:
+        start *= (1+ percent / 100)
+        years += 1
+    return years
 
 
 def digit_sum(number):
@@ -45,4 +59,9 @@ def digit_sum(number):
     Без строк: % 10 даёт последнюю цифру, // 10 отбрасывает её.
     Например: digit_sum(427) -> 13
     """
-    raise NotImplementedError
+    sum = 0
+    while number > 0:
+        last_digit = number % 10
+        sum += last_digit
+        number //= 10
+    return sum
