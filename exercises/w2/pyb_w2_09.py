@@ -12,6 +12,7 @@ break — выйти из цикла досрочно, continue — пропус
 
 Проверка: pytest tests/w2/test_pyb_w2_09.py
 """
+from exercises.w2.pyb_w2_04 import total
 
 
 def find_room(rooms, status):
@@ -20,7 +21,16 @@ def find_room(rooms, status):
     rooms — список словарей {"number": int, "status": str}.
     Если не нашлось — верни None.
     """
-    raise NotImplementedError
+    i = 0
+    found = None
+    while i < len(rooms):
+        room = rooms[i]
+        if room["status"] == status:
+            found = room["number"]
+            break
+        i += 1
+    return found
+
 
 
 def sum_until_zero(numbers):
@@ -28,13 +38,31 @@ def sum_until_zero(numbers):
 
     Например: sum_until_zero([3, 5, 0, 100]) -> 8
     """
-    raise NotImplementedError
+    i = 0
+    total = 0
+    while i < len(numbers):
+        number = numbers[i]
+        if number == 0:
+            break
+        total += number
+        i += 1
+    return total
+
 
 
 def skip_negatives(numbers):
     """Верни сумму только неотрицательных чисел — отрицательные пропускай
     через continue."""
-    raise NotImplementedError
+    i = 0
+    total = 0
+    while i < len(numbers):
+        number = numbers[i]
+        if number < 0:
+            i += 1
+            continue
+        total += number
+        i += 1
+    return total
 
 
 def first_valid_email(strings):
@@ -43,10 +71,31 @@ def first_valid_email(strings):
 
     Например: first_valid_email(["приве", "a@b.ru"]) -> "a@b.ru"
     """
-    raise NotImplementedError
+    i = 0
+    found = None
+    while i < len(strings):
+        text = strings[i]
+        if "@" in text:
+            at_index = text.find("@")
+            if "." in text[at_index + 1:]:
+                found = text
+                break
+        i += 1
+    return found
+
+
 
 
 def has_pair_summing_to(numbers, target):
     """Верни True, если в списке есть ДВА РАЗНЫХ ПО ИНДЕКСУ элемента,
     дающих в сумме target. Найдя пару — сразу выходи."""
-    raise NotImplementedError
+    i = 0
+    while i < len(numbers):
+        j = i + 1
+        while j < len(numbers):
+            if numbers[i] + numbers[j] == target:
+                return True
+            j += 1
+        i += 1
+    return False
+
