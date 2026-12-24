@@ -11,6 +11,7 @@
 
 Проверка: pytest tests/w2/test_pyb_w2_10.py
 """
+from unittest import result
 
 
 def multiplication_table(n):
@@ -18,7 +19,13 @@ def multiplication_table(n):
 
     Например: multiplication_table(2) -> [[1, 2], [2, 4]]
     """
-    raise NotImplementedError
+    result = []
+    for i in range(1, n + 1):
+        row = []
+        for j in range(1, n + 1):
+            row.append(i * j)
+        result.append(row)
+    return result
 
 
 def all_pairs(letters, numbers):
@@ -26,12 +33,21 @@ def all_pairs(letters, numbers):
 
     Например: all_pairs(["a", "b"], [1, 2]) -> ["a1", "a2", "b1", "b2"]
     """
-    raise NotImplementedError
+    result = []
+    for letter in letters:
+        for number in numbers:
+            result.append(f"{letter}{number}")
+    return result
 
 
 def matrix_sum(matrix):
     """Верни сумму всех чисел матрицы (списка списков)."""
-    raise NotImplementedError
+    total = 0
+    for row in matrix:
+        for number in row:
+            total += number
+    return total
+
 
 
 def flatten(matrix):
@@ -39,8 +55,11 @@ def flatten(matrix):
 
     Например: flatten([[1, 2], [3]]) -> [1, 2, 3]
     """
-    raise NotImplementedError
-
+    result = []
+    for row in matrix:
+        for i in row:
+            result.append(i)
+    return result
 
 def count_free_rooms(hotels):
     """hotels — список отелей, каждый отель — список статусов комнат
@@ -48,4 +67,9 @@ def count_free_rooms(hotels):
 
     Например: count_free_rooms([["free", "busy"], ["free"]]) -> 2
     """
-    raise NotImplementedError
+    result = 0
+    for row in hotels:
+        for i in row:
+            if i == "free":
+                result += 1
+    return result
