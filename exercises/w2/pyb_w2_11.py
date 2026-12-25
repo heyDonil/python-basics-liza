@@ -9,6 +9,7 @@
 
 Проверка: pytest tests/w2/test_pyb_w2_11.py
 """
+from unittest import result
 
 
 def keys_with_value(data, target):
@@ -16,7 +17,11 @@ def keys_with_value(data, target):
 
     Например: keys_with_value({"a": 1, "b": 2, "c": 1}, 1) -> ["a", "c"]
     """
-    raise NotImplementedError
+    result = []
+    for k in data:
+        if data[k] == target:
+            result.append(k)
+    return sorted(result)
 
 
 def cheapest_room(prices):
@@ -24,7 +29,17 @@ def cheapest_room(prices):
 
     Если словарь пуст — верни None.
     """
-    raise NotImplementedError
+    if not prices:
+        return None
+    best_room = None
+    min_price = None
+    for room in prices:
+        price = prices[room]
+        if min_price is None or price < min_price:
+            min_price = price
+            best_room = room
+    return best_room
+
 
 
 def total_revenue(bookings):
@@ -33,15 +48,31 @@ def total_revenue(bookings):
 
     Например: total_revenue({"Анна": [100, 200], "Борис": [50]}) -> 350
     """
-    raise NotImplementedError
+    result = 0
+    for k in bookings:
+        booking = bookings[k]
+        for amount in booking:
+            result += amount
+    return result
 
 
 def apply_price_floor(prices, floor):
     """Верни новый словарь: цены ниже floor подняты до floor, остальные без изменений."""
-    raise NotImplementedError
+    new = {}
+    for k in prices:
+        price = prices[k]
+        new[k] = max(price, floor)
+    return new
+
 
 
 def find_guest_by_room(rooms, room_number):
     """rooms — словарь {имя_гостя: номер_комнаты}. Верни имя гостя,
     живущего в комнате room_number, или None."""
-    raise NotImplementedError
+    name = None
+    for k in rooms:
+        room = rooms[k]
+        if room == room_number:
+            name = k
+            return name
+    return name
