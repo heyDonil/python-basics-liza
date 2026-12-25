@@ -18,12 +18,21 @@ def all_in_range(numbers, low, high):
 
     Для пустого списка — True.
     """
-    raise NotImplementedError
+    for i in numbers:
+        if i < low or i > high:
+            return False
+    return True
+
+
 
 
 def any_negative(numbers):
     """Верни True, если в списке есть хотя бы одно отрицательное число."""
-    raise NotImplementedError
+    for i in numbers:
+        if i < 0:
+            return True
+    return False
+
 
 
 def is_sorted_ascending(numbers):
@@ -31,12 +40,19 @@ def is_sorted_ascending(numbers):
 
     Пустой список и список из одного элемента считаются отсортированными.
     """
-    raise NotImplementedError
+    for i in range(len(numbers) -1):
+        if numbers[i +1] < numbers[i]:
+            return False
+    return True
 
 
 def longest_word(words):
     """Верни самое длинное слово списка. При равенстве — первое из самых длинных."""
-    raise NotImplementedError
+    best = words[0]
+    for word in words:
+        if len(word) > len(best):
+            best = word
+    return best
 
 
 def count_growth_days(daily_prices):
@@ -44,4 +60,9 @@ def count_growth_days(daily_prices):
 
     Например: count_growth_days([100, 120, 110, 130]) -> 2
     """
-    raise NotImplementedError
+    count = 0
+    for i in range(len(daily_prices) - 1):
+        if daily_prices[i + 1] > daily_prices[i]:
+            count += 1
+    return count
+
