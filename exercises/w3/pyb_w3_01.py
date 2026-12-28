@@ -13,22 +13,30 @@ def, return, вызов функции. Функция должна ВОЗВРА
 
 def square(x):
     """Верни квадрат числа."""
-    raise NotImplementedError
+    return x ** 2
+print(square(5))
 
 
 def full_name(first, last):
     """Верни полное имя: "Имя Фамилия" через пробел."""
-    raise NotImplementedError
+    fullName = f'{first} {last}'
+    return fullName
+print(full_name("Екатерина", "Яценко"))
 
 
 def circle_area(radius):
     """Верни площадь круга: pi * r^2, где pi = 3.14159. Округли до 2 знаков."""
-    raise NotImplementedError
+    pi = 3.14159
+    area = pi * (radius ** 2)
+    return round(area, 2)
+print(circle_area(5))
 
 
 def is_long_stay(nights):
     """Верни True, если бронирование длинное — от 7 ночей."""
-    raise NotImplementedError
+    if nights >= 7:
+        return True
+    return False
 
 
 def repeat_word(word, times):
@@ -36,4 +44,6 @@ def repeat_word(word, times):
 
     Например: repeat_word("эй", 3) -> "эй-эй-эй"
     """
-    raise NotImplementedError
+    s = "-".join([word] * times)
+    return s
+print("ам", 5)
