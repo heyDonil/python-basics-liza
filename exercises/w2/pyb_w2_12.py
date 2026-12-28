@@ -18,51 +18,27 @@ def all_in_range(numbers, low, high):
 
     Для пустого списка — True.
     """
-    for i in numbers:
-        if i < low or i > high:
-            return False
-    return True
-
-
-
+    return all(low <= i <= high for i in numbers)
 
 def any_negative(numbers):
     """Верни True, если в списке есть хотя бы одно отрицательное число."""
-    for i in numbers:
-        if i < 0:
-            return True
-    return False
-
-
+    return any(i < 0 for i in numbers)
 
 def is_sorted_ascending(numbers):
     """Верни True, если список отсортирован по неубыванию (каждый следующий >= предыдущего).
 
     Пустой список и список из одного элемента считаются отсортированными.
     """
-    for i in range(len(numbers) -1):
-        if numbers[i +1] < numbers[i]:
-            return False
-    return True
-
+    return all(prev <= curr for prev, curr in zip(numbers, numbers[1:]))
 
 def longest_word(words):
     """Верни самое длинное слово списка. При равенстве — первое из самых длинных."""
-    best = words[0]
-    for word in words:
-        if len(word) > len(best):
-            best = word
-    return best
-
+    return max(words, key=len)
 
 def count_growth_days(daily_prices):
     """Посчитай, сколько раз цена выросла по сравнению с предыдущим днём.
 
     Например: count_growth_days([100, 120, 110, 130]) -> 2
     """
-    count = 0
-    for i in range(len(daily_prices) - 1):
-        if daily_prices[i + 1] > daily_prices[i]:
-            count += 1
-    return count
+    return sum(prev < curr for prev, curr in zip(daily_prices, daily_prices[1:]))
 
