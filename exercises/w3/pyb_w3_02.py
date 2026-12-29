@@ -14,17 +14,23 @@ def f(a, b=10) — параметр можно не передавать, тог
 
 def greet(name, greeting="Привет"):
     """Верни "<greeting>, <name>!". По умолчанию greeting = "Привет"."""
-    raise NotImplementedError
+    greet_name = f"{greeting}, {name}!"
+    return greet_name
+print(greet("Катя"))
 
 
 def book_room(room_type, nights=1):
     """Верни строку "<room_type>: <nights> ноч.". По умолчанию 1 ночь."""
-    raise NotImplementedError
+    room = f"{room_type}: {nights} ноч."
+    return room
+print(book_room("стандарт"))
 
 
 def power(base, exponent=2):
     """Возведи base в степень exponent (по умолчанию — в квадрат)."""
-    raise NotImplementedError
+    result = base ** exponent
+    return result
+print(power(3))
 
 
 def final_price(price, discount=0, vat=20):
@@ -34,7 +40,10 @@ def final_price(price, discount=0, vat=20):
     По умолчанию скидки нет, НДС 20.
     Например: final_price(1000) -> 1200.0; final_price(1000, 10) -> 1080.0
     """
-    raise NotImplementedError
+    discounted = price * (1 - discount / 100)
+    total = discounted * (1 + vat / 100)
+    return round(total, 2)
+print(final_price(1000, 10))
 
 
 def make_tag(text, tag="b"):
@@ -42,4 +51,6 @@ def make_tag(text, tag="b"):
 
     По умолчанию тег "b".
     """
-    raise NotImplementedError
+    result = f'<{tag}>{text}</{tag}>'
+    return result
+print(make_tag("катя"))
