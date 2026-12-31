@@ -18,13 +18,25 @@ def safe_share(total, people):
 
     Если people <= 0 — сразу верни None (ранний return).
     """
-    raise NotImplementedError
+    if people <= 0:
+        return None
+
+    result = total / people
+    return result
+print(safe_share(10, 4))
 
 
 def first_word(text):
     """Верни первое слово строки. Для пустой строки (или строки из пробелов)
     верни ""."""
-    raise NotImplementedError
+    if not text:
+        return ""
+
+    words = text.split()
+    if not words:
+        return ""
+    return words[0]
+print(first_word("мама я хочу ам ам"))
 
 
 def login_message(user):
@@ -33,7 +45,13 @@ def login_message(user):
     None -> "гость не найден"; заблокирован -> "доступ запрещён";
     иначе -> "добро пожаловать, <name>". Используй ранние return.
     """
-    raise NotImplementedError
+    if user is None:
+        return "гость не найден"
+    if user.get("is_blocked"):
+        return "доступ запрещён"
+    return f"добро пожаловать, {user['name']}"
+
+
 
 
 def classify_triangle(a, b, c):
@@ -43,4 +61,17 @@ def classify_triangle(a, b, c):
     или <= 0) — верни "не треугольник". Все равны — "равносторонний",
     ровно две равны — "равнобедренный", иначе — "разносторонний".
     """
-    raise NotImplementedError
+    if (
+            a <= 0 or b <= 0 or c <= 0
+            or a >= b + c
+            or b >= a + c
+            or c >= a + b
+    ):
+        return "не треугольник"
+
+    if a == b == c:
+        return "равносторонний"
+
+    if a == b or a == c or b == c:
+        return "равнобедренный"
+    return "разносторонний"
